@@ -1,0 +1,140 @@
+
+.recent-activity-panel {
+  background: #ffffff;
+  border: 1px solid #e8edf4;
+  border-radius: 16px;
+  padding: 24px;
+  margin-top: 24px;
+  box-shadow: 0 4px 16px rgba(30, 55, 90, 0.04);
+}
+
+.recent-activity-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.recent-activity-heading h2 {
+  font-size: 19px;
+  color: #173b60;
+  margin: 0 0 6px;
+}
+
+.recent-activity-heading p {
+  font-size: 13px;
+  color: #8491a3;
+  margin: 0;
+}
+
+.recent-activity-heading-icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  color: #2875c7;
+  background: #edf5ff;
+}
+
+.recent-activity-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.recent-activity-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid #edf0f5;
+}
+
+.recent-activity-item:last-child {
+  border-bottom: none;
+}
+
+.recent-activity-icon {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+}
+
+.recent-activity-icon.blue {
+  color: #2875c7;
+  background: #edf5ff;
+}
+
+.recent-activity-icon.purple {
+  color: #8055c7;
+  background: #f3edff;
+}
+
+.recent-activity-icon.orange {
+  color: #d97706;
+  background: #fff4e5;
+}
+
+.recent-activity-icon.green {
+  color: #16865c;
+  background: #e9f8f0;
+}
+
+.recent-activity-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.recent-activity-info h3 {
+  font-size: 14px;
+  font-weight: 600;
+  color: #26384d;
+  margin: 0 0 5px;
+  overflow-wrap: anywhere;
+}
+
+.recent-activity-info p {
+  font-size: 12px;
+  color: #8793a3;
+  margin: 0;
+}
+
+.recent-activity-action {
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 9px;
+  background: #f4f7fb;
+  color: #54718f;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.recent-activity-action:hover {
+  background: #e8f1fc;
+  color: #2875c7;
+}
+
+.recent-activity-empty {
+  padding: 30px 10px;
+  text-align: center;
+  color: #8995a5;
+}
+
+.recent-activity-empty p {
+  font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  .recent-activity-panel {
+    padding: 17px;
+  }
+
+  .recent-activity-heading h2 {
+    font-size: 17px;
+  }
+}

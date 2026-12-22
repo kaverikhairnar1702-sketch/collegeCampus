@@ -1,0 +1,62 @@
+
+.app-notification {
+  position: fixed;
+  top: 90px;
+  right: 25px;
+  z-index: 2000;
+  width: min(380px, calc(100vw - 30px));
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px;
+  border-radius: 9px;
+  background: #ffffff;
+  box-shadow: 0 8px 28px rgba(20, 40, 70, 0.14);
+  border: 1px solid #e8edf3;
+  animation: notificationSlide 0.25s ease;
+}
+
+.app-notification span {
+  flex: 1;
+  color: #34445a;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.app-notification button {
+  border: none;
+  background: transparent;
+  color: #8994a4;
+  cursor: pointer;
+}
+
+.app-notification.success > svg {
+  color: #238653;
+}
+
+.app-notification.error > svg {
+  color: #d43d3d;
+}
+
+.app-notification.warning > svg {
+  color: #d28a25;
+}
+
+@keyframes notificationSlide {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 600px) {
+  .app-notification {
+    top: 76px;
+    right: 15px;
+  }
+}
