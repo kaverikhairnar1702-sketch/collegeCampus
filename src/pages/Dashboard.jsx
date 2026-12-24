@@ -21,19 +21,28 @@ import AnnouncementList from "../components/dashboard/AnnouncementList";
 import UpcomingEvents from "../components/dashboard/UpcomingEvents";
 import RecentActivity from "../components/dashboard/RecentActivity";
 
+import { getStudents } from "../services/studentService";
+
 import "./Dashboard.css";
 
 export default function Dashboard() {
   const navigate = useNavigate();
 
-  // Dynamic dashboard statistics
   const [dashboardData, setDashboardData] = useState({
+    students: 0,
+    courses: 0,
     events: 0,
     complaints: 0,
     resources: 0,
   });
 
+  const [studentsLoading, setStudentsLoading] = useState(true);
+  const [studentsError, setStudentsError] = useState("");
+
+  // Load dashboard statistics from MongoDB
   useEffect(() => {
+    let active = true;
+
     const getCount = (key) => {
       try {
         const saved = JSON.parse(localStorage.getItem(key) || "[]");
@@ -43,20 +52,63 @@ export default function Dashboard() {
       }
     };
 
-    const loadDashboardData = () => {
-      setDashboardData({
-        events: getCount("campusconnect_events"),
-        complaints: getCount("campusconnect_complaints"),
-        resources: getCount("campusconnect_resources"),
-      });
+    const loadDashboardData = async () => {
+      try {
+        setStudentsLoading(true);
+        setStudentsError("");
+
+        const response = await getStudents();
+
+        const studentList = Array.isArray(response)
+          ? response
+          : Array.isArray(response?.data)
+            ? response.data
+            : Array.isArray(response?.students)
+              ? response.students
+              : [];
+
+        const uniqueCourses = new Set(
+          studentList
+            .map((student) => student.course?.trim().toLowerCase())
+            .filter(Boolean)
+        );
+
+        if (!active) return;
+
+        setDashboardData({
+          students: studentList.length,
+          courses: uniqueCourses.size,
+          events: getCount("campusconnect_events"),
+          complaints: getCount("campusconnect_complaints"),
+          resources: getCount("campusconnect_resources"),
+        });
+      } catch (error) {
+        console.error("Dashboard loading error:", error);
+
+        if (active) {
+          setStudentsError(
+            error.response?.data?.message ||
+            "Unable to load student statistics."
+          );
+        }
+      } finally {
+        if (active) {
+          setStudentsLoading(false);
+        }
+      }
     };
 
     loadDashboardData();
 
-    window.addEventListener("focus", loadDashboardData);
+    const handleFocus = () => {
+      loadDashboardData();
+    };
+
+    window.addEventListener("focus", handleFocus);
 
     return () => {
-      window.removeEventListener("focus", loadDashboardData);
+      active = false;
+      window.removeEventListener("focus", handleFocus);
     };
   }, []);
 
@@ -74,8 +126,12 @@ export default function Dashboard() {
   const stats = [
     {
       title: "Total Students",
-      value: "1,240",
-      subtitle: "Registered campus students",
+      value: studentsLoading
+        ? "..."
+        : studentsError
+          ? "—"
+          : String(dashboardData.students),
+      subtitle: studentsError || "Registered campus students",
       icon: Users,
       color: "blue",
     },
@@ -102,8 +158,15 @@ export default function Dashboard() {
     },
   ];
 
-  // Quick actions
+  // Quick Actions
   const quickActions = [
+    {
+      title: "Student Management",
+      description: "Add, view and manage student records",
+      icon: Users,
+      color: "blue",
+      path: "/students",
+    },
     {
       title: "Browse Events",
       description: "Explore campus activities",
@@ -303,10 +366,7 @@ export default function Dashboard() {
 
           <div className="activity-chart">
             {activity.map((item) => (
-              <div
-                className="activity-bar-column"
-                key={item.day}
-              >
+              <div className="activity-bar-column" key={item.day}>
                 <div className="activity-bar-track">
                   <div
                     className="activity-bar"
@@ -388,4 +448,3 @@ export default function Dashboard() {
     </div>
   );
 }
-

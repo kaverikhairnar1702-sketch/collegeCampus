@@ -9,6 +9,7 @@ import {
   UserRound,
   GraduationCap,
   ShieldCheck,
+  Users,
   X,
 } from "lucide-react";
 
@@ -37,6 +38,11 @@ const navigationItems = [
     title: "Study Resources",
     path: "/resources",
     icon: BookOpen,
+  },
+  {
+    title: "Student Management",
+    path: "/students",
+    icon: Users,
   },
   {
     title: "My Profile",
